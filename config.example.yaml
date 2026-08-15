@@ -15,6 +15,15 @@ providers:
       - "+79990000001"
       - "+79990000002"
       - "+79990000003"
+
+  # Generic web-scraper provider template for visual SMS services.
+  - name: scraper1
+    module: tgmanager.providers.web_scraper
+    class: WebScraperProvider
+    list_url: "https://example-receive-sms-site.org/available"
+    messages_url_template: "https://example-receive-sms-site.org/messages/{phone}"
+    # message_css: optional
+
   # example for a real HTTP API provider (fill with actual details if used)
   - name: example_api
     module: tgmanager.providers.example_api
@@ -22,7 +31,8 @@ providers:
     api_key: "YOUR_API_KEY"
     base_url: "https://api.example.com"
 
-concurrency: 1
+concurrency: 4
 sms_wait_seconds: 120
-max_attempts: 10
-
+max_attempts: 20
+notifications:
+  webhook: "" # optional: set your webhook URL to receive JSON notifications on success
