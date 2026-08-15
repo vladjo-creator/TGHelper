@@ -1,0 +1,9 @@
+# Ignore Python compiled files and config with secrets
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+config.yaml
+tghelper.db
+logs/

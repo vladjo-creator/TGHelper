@@ -1,0 +1,28 @@
+# example configuration for TGHelper
+
+telegram:
+  # If you set mock: true, Telethon will not be used and sign-in will be simulated.
+  mock: true
+  api_id: 0
+  api_hash: ""
+
+providers:
+  - name: mock
+    module: tgmanager.providers.mock_provider
+    class: MockProvider
+    # numbers: list of numbers that provider will hand out (for testing)
+    numbers:
+      - "+79990000001"
+      - "+79990000002"
+      - "+79990000003"
+  # example for a real HTTP API provider (fill with actual details if used)
+  - name: example_api
+    module: tgmanager.providers.example_api
+    class: ExampleApiProvider
+    api_key: "YOUR_API_KEY"
+    base_url: "https://api.example.com"
+
+concurrency: 1
+sms_wait_seconds: 120
+max_attempts: 10
+

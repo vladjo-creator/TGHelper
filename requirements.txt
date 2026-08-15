@@ -1,0 +1,6 @@
+# Python requirements for TGHelper
+
+aiosqlite
+aiohttp
+pyyaml
+telethon
